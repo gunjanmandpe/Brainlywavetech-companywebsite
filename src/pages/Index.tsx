@@ -7,12 +7,10 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import LoadingScreen from "@/components/LoadingScreen";
 
 const Index = () => {
   return (
     <>
-      <LoadingScreen />
       <Navbar />
       <main>
         <HeroSection />
