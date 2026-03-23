@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 197 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 25% 93%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 215 25% 90%;
+    --muted-foreground: 215 20% 50%;
+    --accent: 197 100% 50%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 90%;
+    --input: 215 25% 90%;
+    --ring: 197 100% 50%;
+    --radius: 0.85rem;
+
+    /* Classy Blue Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(197, 100%, 50%), hsl(222, 100%, 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(197, 100%, 50%), hsl(145, 80%, 50%));
+    --gradient-hero: linear-gradient(145deg, hsl(222, 47%, 11%) 0%, hsl(222, 35%, 15%) 40%, hsl(222, 47%, 11%) 100%);
+    --glass-bg: hsla(210, 40%, 98%, 0.1);
+    --glass-border: hsla(197, 100%, 80%, 0.1);
+    --shadow-glow: 0 0 60px hsla(197, 100%, 50%, 0.15);
+    --shadow-blue: 0 0 60px hsla(197, 100%, 50%, 0.1);
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 35% 15%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 35% 15%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 197 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 25% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 25% 20%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 197 100% 50%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 25% 22%;
+    --input: 222 25% 22%;
+    --ring: 197 100% 50%;
+
+    --gradient-hero: linear-gradient(180deg, hsla(222, 47%, 11%, 0.8), hsla(222, 47%, 11%, 0.95)), url('/hero-bg.avif');
+    --glass-bg: hsla(222, 35%, 15%, 0.6);
+    --glass-border: hsla(197, 100%, 70%, 0.08);
+    --shadow-glow: 0 0 60px hsla(197, 100%, 50%, 0.12);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Space Grotesk', system-ui, sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .section-padding {
+    @apply py-28 md:py-40 px-4 md:px-8;
+  }
+
+  /* Consistent alternating light/dark logic */
+  .section-light {
+    background: hsl(0 0% 100%);
+    color: hsl(222, 47%, 11%);
+  }
+  
+  .section-dark {
+    background: hsl(222, 47%, 11%);
+    color: white;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white transition-all duration-300;
+    background: var(--gradient-primary);
+    box-shadow: 0 10px 30px hsla(197, 100%, 50%, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px hsla(197, 100%, 50%, 0.45);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold transition-all duration-300;
+    border: 2px solid hsla(197, 100%, 50%, 0.3);
+    color: hsl(var(--foreground));
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-outline:hover {
+    transform: translateY(-3px);
+    border-color: hsl(197, 100%, 50%);
+    background: hsla(119, 100%, 50%, 0.05);
+    box-shadow: 0 10px 30px hsla(197, 100%, 50%, 0.15);
+  }
+
+  .chip {
+    @apply inline-block px-4 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase;
+    background: hsla(197, 100%, 50%, 0.12);
+    border: 1px solid hsla(197, 100%, 50%, 0.25);
+    color: hsl(197, 100%, 50%);
+  }
+
+  .section-line {
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: 100px;
+    margin: 0 auto 1.5rem;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: white;
+}
+::-webkit-scrollbar-thumb {
+  background: hsla(197, 100%, 50%, 0.3);
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(197, 100%, 50%, 0.6);
+}
